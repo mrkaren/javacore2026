@@ -2,7 +2,9 @@ package studentportal.storage;
 
 import studentportal.model.Course;
 
-public class CourseStorage {
+import java.io.Serializable;
+
+public class CourseStorage implements Serializable {
 
     private Course[] array = new Course[10];
     private int size = 0;

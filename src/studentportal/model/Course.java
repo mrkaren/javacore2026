@@ -2,10 +2,11 @@ package studentportal.model;
 
 import studentportal.StudentPortal;
 
+import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
-public class Course {
+public class Course implements Serializable {
 
     private String name;
     private String teacherName;

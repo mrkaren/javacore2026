@@ -3,7 +3,9 @@ package studentportal.storage;
 import studentportal.model.Course;
 import studentportal.model.Student;
 
-public class StudentStorage implements IStudentStorage {
+import java.io.Serializable;
+
+public class StudentStorage implements IStudentStorage, Serializable {
 
     private Student[] array = new Student[10];
     private int size = 0;

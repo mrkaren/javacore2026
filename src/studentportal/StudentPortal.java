@@ -4,6 +4,7 @@ import studentportal.model.Course;
 import studentportal.model.Student;
 import studentportal.storage.CourseStorage;
 import studentportal.storage.StudentStorage;
+import studentportal.util.SerializeUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -13,15 +14,14 @@ import java.util.Scanner;
 public class StudentPortal implements Commands {
 
     private static Scanner scanner = new Scanner(System.in);
-    private static StudentStorage studentStorage = new StudentStorage();
-    private static CourseStorage courseStorage = new CourseStorage();
+    private static StudentStorage studentStorage;
+    private static CourseStorage courseStorage;
 
     public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
-
     public static void main(String[] args) throws ParseException {
         boolean isRun = true;
-        initData();
+        deserializeStorages();
 
         while (isRun) {
             Commands.printCommands();
@@ -56,18 +56,9 @@ public class StudentPortal implements Commands {
         }
     }
 
-    private static void initData() throws ParseException {
-        Course php = new Course("php", "poxos teacher", 12.3, sdf.parse("16/11/2026"));
-        Course js = new Course("js", "petros teacher", 12.3, sdf.parse("20/11/2026"));
-
-        courseStorage.add(php, js);
-
-        Student student1 = new Student("poxos student", "poxosyan", "098222222", php);
-        Student student2 = new Student("petros student", "petrosyan", "0983333333", js);
-
-        studentStorage.add(student1);
-        studentStorage.add(student2);
-
+    private static void deserializeStorages() {
+        courseStorage = SerializeUtil.deserializeCourseStorage();
+        studentStorage = SerializeUtil.deserializeStudentStorage();
     }
 
     private static void addCourse() {
@@ -75,6 +66,11 @@ public class StudentPortal implements Commands {
 
         String courseDataStr = scanner.nextLine();
         String[] courseDataArr = courseDataStr.split(",");
+
+        if (courseDataArr.length < 4) {
+            System.out.println("Invalid number of inputs, pls try again");
+            return;
+        }
 
         Course course = new Course();
         course.setName(courseDataArr[0]);
@@ -99,7 +95,7 @@ public class StudentPortal implements Commands {
         courseStorage.add(course);
 
         System.out.println("Course added!");
-
+        SerializeUtil.serializeCourseStorage(courseStorage);
     }
 
     private static void searchStudentByCourse() {
@@ -145,6 +141,8 @@ public class StudentPortal implements Commands {
 
         studentStorage.add(student);
         System.out.println("Student added!!!");
+
+        SerializeUtil.serializeStudentStorage(studentStorage);
 
     }
 }
