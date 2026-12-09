@@ -10,7 +10,7 @@ public class CourseStorage implements Serializable {
     private int size = 0;
 
 
-    public void add(Course ... courses){
+    public void add(Course ... courses) {
         for (Course c : courses) {
             add(c);
         }

@@ -4,52 +4,42 @@ import studentportal.model.Course;
 import studentportal.model.Student;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 public class StudentStorage implements IStudentStorage, Serializable {
 
-    private Student[] array = new Student[10];
-    private int size = 0;
+    private List<Student> list = new ArrayList<>();
 
     public void add(Student s) {
-        if (size == array.length) {
-            extend();
-        }
-        array[size++] = s;
-    }
-
-    private void extend() {
-        Student[] tmp = new Student[array.length + 10];
-        System.arraycopy(array, 0, tmp, 0, array.length);
-        array = tmp;
+        list.add(s);
     }
 
     public Student getByIndex(int index) {
-        if (index >= 0 && index < size) {
-            return array[index];
-        }
-        return null;
+        return list.get(index);
     }
 
     public void print() {
-        for (int i = 0; i < size; i++) {
-            System.out.println(array[i] + " ");
+        for (Student student : list) {
+            System.out.println(student);
+
         }
-        System.out.println();
     }
 
     public void search(String keyword) {
-        for (int i = 0; i < size; i++) {
-            if (array[i].getName().contains(keyword)
-                    || array[i].getSurname().contains(keyword)) {
-                System.out.println(array[i] + " ");
+        for (Student student : list) {
+            if (student.getName().contains(keyword)
+                    || student.getSurname().contains(keyword)) {
+                System.out.println(student + " ");
             }
+
         }
     }
 
     public void searchByCourse(Course course) {
-        for (int i = 0; i < size; i++) {
-            if (array[i].getCourse().equals(course)) {
-                System.out.println(array[i] + " ");
+        for (Student student : list) {
+            if (student.getCourse().equals(course)) {
+                System.out.println(student + " ");
             }
         }
     }

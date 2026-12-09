@@ -21,5 +21,8 @@ public class CollectionExample {
         namesLinkedList.add("petros");
 
         System.out.println(namesLinkedList);
+
+
+
     }
 }

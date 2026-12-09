@@ -1,11 +1,11 @@
 package lesson18;
 
-public class Storage<T> {
+public class Storage<K> {
 
     private Object[] array = new Object[10];
     private int size = 0;
 
-    public void add(T t) {
+    public void add(K t) {
         if (size == array.length) {
             extend();
         }
@@ -18,9 +18,9 @@ public class Storage<T> {
         array = tmp;
     }
 
-    public T getByIndex(int index) {
+    public K getByIndex(int index) {
         if (index >= 0 && index < size) {
-            return (T) array[index];
+            return (K) array[index];
         }
         return null;
     }

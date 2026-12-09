@@ -3,6 +3,7 @@ package lesson18;
 public class StorageExample {
 
     public static void main(String[] args) {
+
         Storage<String> stringStorage = new Storage<>();
 
         stringStorage.add("poxos");
@@ -13,6 +14,7 @@ public class StorageExample {
         stringStorage.print();
 
         Storage<Integer> integerStorage = new Storage<>();
+
 
         integerStorage.add(6);
         integerStorage.add(7);
