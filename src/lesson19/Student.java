@@ -2,7 +2,7 @@ package lesson19;
 
 import java.util.Objects;
 
-public final class Student {
+public final class Student implements Comparable<Student> {
 
     private final String id;
     private final String name;
@@ -57,5 +57,15 @@ public final class Student {
                 ", surname='" + surname + '\'' +
                 ", age='" + age + '\'' +
                 '}';
+    }
+
+    @Override
+    public int compareTo(Student o) {
+        if (age > o.age) {
+            return -1;
+        } else if (age == o.age) {
+            return 0;
+        }
+        return 1;
     }
 }
